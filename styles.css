@@ -1,0 +1,1085 @@
+/* RESET */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+  margin: 0;
+  padding: 0;
+  background-color: #ffffff;
+  
+  /* --- Patrón de huellitas sutiles de fondo --- */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60' viewBox='0 0 60 60'%3E%3Cg fill='%23e5e5e5' fill-opacity='0.4'%3E%3Cpath d='M20 12c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm10 0c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm-15 6c1.7 0 3-1.3 3-3s-1.3-3-3-3-3 1.3-3 3 1.3 3 3 3zm20 0c1.7 0 3-1.3 3-3s-1.3-3-3-3-3 1.3-3 3 1.3 3 3 3zm-10 9c3.3 0 6-2.7 6-6s-2.7-6-6-6-6 2.7-6 6 2.7 6 6 6z'/%3E%3C/g%3E%3C/svg%3E");
+  background-repeat: repeat;
+}
+
+header {
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.2);
+  font-size: 16px;
+  line-height: 1.5;
+  color: black;
+  background-color: white;
+  position: sticky;
+  top: 0;
+  z-index: 9999;
+}
+
+/* Tipografía general */
+h1,
+h2,
+h3,
+h4 {
+  font-weight: bold;
+  line-height: 1.2;
+  margin-bottom: 16px;
+  color: #000000;
+}
+
+h1 {
+  font-size: 32px;
+}
+
+h2 {
+  font-size: 28px;
+  margin-top: 48px;
+}
+
+h3 {
+  font-size: 24px;
+  margin-top: 32px;
+}
+
+h4 {
+  font-size: 18px;
+  margin-top: 24px;
+}
+
+p {
+  margin-bottom: 16px;
+}
+
+strong {
+  font-weight: bold;
+  color: #000000;
+}
+
+.nav__logo img {
+  width: 100px;
+}
+
+/* El contenedor del Navbar */
+.nav {
+  display: flex;
+  align-items: center; /* Centra verticalmente logo, lista y botón */
+  background-color: #ffffff;
+  padding: 15px 6%;   /* Espacio interno para que no toque las orillas de la pantalla */
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+}
+
+/* Contenedor del Logo */
+.nav__logo {
+  display: flex;
+  align-items: center;
+}
+
+.nav__logo,
+.nav__logo:hover {
+  text-decoration: none !important;
+  border-bottom: none !important;
+  outline: none;
+}
+
+.nav__logo::after,
+.nav__logo:hover::after {
+  display: none !important;
+  content: none !important;
+}
+
+/* La lista de enlaces */
+.nav__list {
+  display: flex;
+  list-style: none;
+  gap: 35px; /* Espaciado horizontal entre cada enlace */
+  
+  /* TRUCO MAESTRO: PUSH A LA DERECHA */
+  margin-left: auto; 
+  margin-right: 40px; /* Separación entre el último enlace ("REPORTAR") y el botón */
+}
+
+/* Estilo de los enlaces individuales */
+.nav__link {
+  text-decoration: none;
+  color: #1a1a1a; /* Un gris muy oscuro casi negro */
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; /* Tipografía limpia */
+  font-weight: 600;
+  font-size: 13px;
+  letter-spacing: 0.5px;
+  transition: color 0.2s ease;
+}
+
+/* Efecto hover en los enlaces */
+.nav__link:hover {
+  color: #7ec876; /* Cambia al color verde de tu logo al pasar el mouse */
+}
+
+/* El botón "DONAR" */
+.nav__btn {
+  background-color: #7ec876; /* El verde exacto de tu logo */
+  color: #ffffff;
+  border: none;
+  padding: 10px 28px;
+  border-radius: 6px; /* Bordes redondeados idénticos a tu muestra */
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  font-weight: 700;
+  font-size: 13px;
+  cursor: pointer;
+  letter-spacing: 0.5px;
+  transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+/* Efecto hover y click para el botón */
+.nav__btn:hover {
+  background-color: #6db965; /* Un verde un poquito más oscuro para el hover */
+}
+
+.nav__btn:active {
+  transform: scale(0.97); /* Pequeño efecto de hundido al hacer clic */
+}
+
+/* Necesitamos que el elemento padre tenga posición relativa para que el submenú se alinee justo abajo */
+.nav__item--dropdown {
+  position: relative;
+}
+
+/* Estilos base del submenú (Oculto por defecto) */
+.nav__dropdown {
+  position: absolute;
+  top: 100%;       /* Se posiciona justo abajo del texto principal */
+  left: 0;
+  background-color: #ffffff;
+  min-width: 180px; /* Ancho mínimo del cuadro */
+  list-style: none;
+  border-radius: 6px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1); /* Sombra suave para que resalte */
+  padding: 10px 0;
+  margin-top: 10px;
+  
+  /* Animación suave para aparecer */
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-10px);
+  transition: all 0.3s ease;
+  z-index: 100; /* Asegura que flote por encima del resto del contenido de la página */
+}
+
+/* Estilo de los enlaces DENTRO del submenú */
+.nav__dropdown li a {
+  display: block;
+  padding: 10px 20px;
+  text-decoration: none;
+  color: #333333;
+  font-family: sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+/* Hover de los enlaces del submenú */
+.nav__dropdown li a:hover {
+  background-color: #f4faf3; /* Un fondo verde extremadamente sutil */
+  color: #7ec876;            /* El verde de tu logo */
+}
+
+/* Cuando pasas el mouse por el li padre, se muestra el submenú */
+.nav__item--dropdown:hover .nav__dropdown {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+a {
+  text-decoration: none;
+  position: relative;
+  padding-bottom: 2px;
+}
+
+a::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 0;
+  height: 2px;
+  background-color: #7ec876;
+  transition: width .3s ease-in-out;
+}
+
+a:hover::after {
+  width: 100%;
+}
+
+/* Estilos de la Sección Hero */
+.hero {
+  background-color: #ffffff; /* Mantiene el fondo blanco para contrastar con el body */
+  padding: 60px 6%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.hero__container {
+  display: flex;
+  max-width: 1200px;
+  width: 100%;
+  align-items: center;
+  gap: 50px; /* Separación entre el texto y la foto */
+}
+
+.hero__texts {
+  flex: 1; /* Toma la mitad del espacio */
+}
+
+.hero .hero__title {
+  font-family: 'Segoe UI', sans-serif;
+  font-size: 48px;
+  color: #1a1a1a;
+  line-height: 1.2;
+  margin-bottom: 20px;
+}
+
+.hero .hero__subtitle {
+  font-family: 'Segoe UI', sans-serif;
+  font-size: 18px;
+  color: #555555;
+  line-height: 1.6;
+  margin-bottom: 30px;
+}
+
+/* Contenedores de botones */
+.hero__cta {
+  display: flex;
+  gap: 15px;
+}
+
+/* Estilos de botones generales */
+.btn {
+  display: inline-block;
+  padding: 12px 30px;
+  border-radius: 6px;
+  font-family: sans-serif;
+  font-weight: 600;
+  text-decoration: none;
+  font-size: 15px;
+  transition: all 0.2s ease;
+}
+
+.btn--primary {
+  background-color: #7ec876; /* El verde de tu logo */
+  color: #ffffff;
+}
+
+.btn--primary:hover {
+  background-color: #6db965;
+}
+
+.btn--secondary {
+  border: 2px solid #7ec876;
+  color: #7ec876;
+}
+
+.btn--secondary:hover {
+  background-color: #f4faf3;
+}
+
+/* Contenedor de la Imagen */
+.hero__image-container {
+  flex: 1; /* Toma la otra mitad del espacio */
+  display: flex;
+  justify-content: center;
+}
+
+.hero__img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 12px; /* Bordes suaves para la foto */
+  box-shadow: 0 10px 20px rgba(0,0,0,0.05); /* Sombra sutil para darle profundidad */
+}
+
+/* --- Sección de Mascotas Destacadas --- */
+.mascotas-destacadas {
+  /* Al quitar el background blanco aquí, las huellitas del body se asoman sutilmente en esta sección */
+  padding: 60px 0; 
+}
+
+/* Estilo del título principal de la sección */
+.section__title {
+  font-family: 'Segoe UI', sans-serif;
+  font-size: 32px;
+  color: #1a1a1a;
+  text-align: center;
+  margin-bottom: 40px; /* Separación con el grid */
+}
+
+/* --- Layout del Grid --- */
+.mascotas__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 30px; 
+  padding: 0 6%; 
+}
+
+/* --- Estilo de la Tarjeta Individual --- */
+.mascota__card {
+  background-color: #ffffff; /* Forzamos a que las tarjetas sean blancas para que resalten sobre las huellas */
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05); /* Sombra suave para separar del fondo */
+  overflow: hidden; /* Asegura que la imagen no se salga de los bordes redondeados */
+  transition: transform 0.2s ease, box-shadow 0.2s ease; /* Efecto suave al hover */
+}
+
+.mascota__card:hover {
+  transform: translateY(-5px); /* Pequeña elevación al hover */
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1); /* Sombra más fuerte al hover */
+}
+
+/* --- Contenedor de la Imagen CUADRADA --- */
+.mascota__image-container {
+  width: 100%;
+  aspect-ratio: 1 / 1; /* Esto obliga al contenedor a ser siempre un cuadrado */
+  overflow: hidden;
+  position: relative;
+}
+
+.mascota__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* Centra y ajusta la imagen para llenar el contenedor cuadrado sin deformarla */
+  object-position: center; /* Asegura que la parte central de la foto esté visible */
+}
+
+/* --- Información de la Mascota --- */
+.mascota__info {
+  padding: 20px;
+}
+
+.mascota__name {
+  font-family: 'Segoe UI', sans-serif;
+  font-size: 20px;
+  color: #1a1a1a;
+  margin-bottom: 8px;
+}
+
+.mascota__desc {
+  font-family: 'Segoe UI', sans-serif;
+  font-size: 14px;
+  color: #555555;
+  margin-bottom: 15px;
+  line-height: 1.4;
+}
+
+/* --- Enlace de "Ver perfil" transformado a botón interactivo --- */
+.mascota__link {
+  display: inline-block;
+  font-family: 'Segoe UI', sans-serif;
+  font-weight: 600;
+  font-size: 14px;
+  color: #7ec876;            /* El verde de tu logo */
+  text-decoration: none;
+  padding: 8px 16px;
+  border: 2px solid #7ec876; /* Borde verde */
+  border-radius: 6px;        /* Redondeado a tono */
+  text-align: center;
+  width: 100%;               /* Ancho completo en la card */
+  transition: all 0.2s ease;
+}
+
+/* Efecto Hover al pasar el mouse por el botón del perfil */
+.mascota__link:hover {
+  background-color: #7ec876; /* Se llena de verde */
+  color: #ffffff !important; /* El texto cambia a blanco */
+}
+
+/* Anulamos la animación de la línea verde global solo para los botones de las tarjetas */
+.mascota__link::after {
+  display: none !important;
+}
+
+/* ==========================================
+   7. MODAL DE PERFIL DE MASCOTA
+   ========================================== */
+.modal {
+  display: none; /* Oculto por defecto (se activa con JS) */
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5); /* Fondo oscuro semitransparente */
+  backdrop-filter: blur(4px); /* Ligero desenfoque al fondo */
+  z-index: 10000; /* Por encima de tu header que tiene 9999 */
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+/* Contenedor blanco del contenido del modal */
+.modal__content {
+  background-color: #ffffff;
+  width: 100%;
+  max-width: 800px;
+  border-radius: 12px;
+  position: relative;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+  animation: fadeIn 0.3s ease;
+  overflow: hidden;
+}
+
+/* Evitamos que a las etiquetas <a> que actúen dentro del modal les aparezca la línea verde animada */
+.modal__content a::after {
+  display: none !important;
+}
+
+/* Botón de cerrar (X) */
+.modal__close {
+  position: absolute;
+  top: 15px;
+  right: 20px;
+  font-size: 30px;
+  font-weight: bold;
+  color: #999999;
+  cursor: pointer;
+  transition: color 0.2s ease;
+  z-index: 10;
+}
+
+.modal__close:hover {
+  color: #333333;
+}
+
+/* Cuerpo del modal dividido en dos columnas */
+.modal__body {
+  display: flex;
+  flex-wrap: wrap; /* Se vuelve una sola columna en móviles */
+}
+
+/* Columna de la imagen */
+.modal__image-container {
+  flex: 1;
+  min-width: 300px;
+  aspect-ratio: 1 / 1;
+}
+
+.modal__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Columna de la información */
+.modal__info {
+  flex: 1;
+  min-width: 300px;
+  padding: 40px;
+  display: flex;
+  flex-direction: column;
+}
+
+.modal__name {
+  font-family: 'Segoe UI', sans-serif;
+  font-size: 36px;
+  margin-bottom: 5px;
+}
+
+.modal__badge {
+  align-self: flex-start;
+  background-color: #e8f7e6;
+  color: #7ec876;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 700;
+  margin-bottom: 25px;
+  text-transform: uppercase;
+}
+
+/* Tabla de detalles técnicos */
+.modal__table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 20px;
+  font-family: sans-serif;
+  font-size: 15px;
+}
+
+.modal__table td {
+  padding: 8px 0;
+  border-bottom: 1px solid #f0f0f0;
+  color: #555555;
+}
+
+.modal__table td:first-child {
+  width: 30%;
+}
+
+/* Historia de la mascota */
+.modal__story {
+  font-family: sans-serif;
+  font-size: 14px;
+  color: #666666;
+  line-height: 1.6;
+  margin-bottom: 30px;
+}
+
+.modal__btn {
+  margin-top: auto; /* Empuja el botón al final del contenedor */
+  text-align: center;
+  border: none;
+  cursor: pointer;
+}
+
+/* Sección Extra de Ayuda */
+.how-to-help {
+  background-color: #ffffff; /* Mantiene un bloque sólido blanco antes del footer */
+  padding: 60px 6%;
+  border-top: 1px solid #f0f0f0;
+}
+
+/* Animación de entrada */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* --- BARRA DE DESPLAZAMIENTO PERSONALIZADA --- */
+/* Para navegadores basados en Webkit (Chrome, Safari, Edge, Opera) */
+::-webkit-scrollbar {
+  width: 12px; /* Ancho de la barra vertical */
+  height: 12px; /* Alto de la barra horizontal (si llegara a aparecer) */
+}
+
+/* El fondo por donde se desliza la barra */
+::-webkit-scrollbar-track {
+  background: #f4faf3; /* El verde extremadamente sutil que usas en los hovers */
+}
+
+/* La barrita arrastrable (el indicador) */
+::-webkit-scrollbar-thumb {
+  background-color: #7ec876; /* El verde exacto de tu logo */
+  border-radius: 6px; /* Bordes redondeados para que se vea suave */
+  border: 3px solid #f4faf3; /* Crea un espacio alrededor para que no toque las orillas del track */
+}
+
+/* Cuando el usuario pasa el mouse sobre la barrita */
+::-webkit-scrollbar-thumb:hover {
+  background-color: #6db965; /* El verde más oscuro para el estado activo */
+}
+
+/* Para Firefox (estándar moderno) */
+html {
+  scrollbar-width: auto;
+  scrollbar-color: #7ec876 #f4faf3;
+}
+
+/* --- Sección Cómo Ayudar --- */
+.how-to-help {
+  padding: 80px 0;
+  /* Al no ponerle fondo, las huellitas del body se ven de fondo aquí también, lo que le da continuidad */
+}
+
+.help-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 30px;
+  padding: 0 6%;
+}
+
+.help-card {
+  background-color: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  padding: 40px 30px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.help-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+}
+
+.help-card__icon {
+  font-size: 45px;
+  margin-bottom: 20px;
+}
+
+.help-card__title {
+  font-family: 'Segoe UI', sans-serif;
+  font-size: 22px;
+  color: #1a1a1a;
+  margin-top: 0; /* Reseteamos el margen que traía el h3 general */
+  margin-bottom: 12px;
+}
+
+.help-card__desc {
+  font-family: 'Segoe UI', sans-serif;
+  font-size: 14px;
+  color: #555555;
+  line-height: 1.6;
+  margin-bottom: 25px;
+  flex-grow: 1; /* Hace que todos los textos empujen los botones al mismo nivel inferior */
+}
+
+/* Ajuste rápido para que los enlaces tipo botón dentro de estas tarjetas no tengan la línea animada */
+.help-card .btn::after {
+  display: none !important;
+}
+
+/* ==========================================
+   8. FOOTER (PIE DE PÁGINA)
+   ========================================== */
+.footer {
+  background-color: #ffffff;
+  border-top: 1px solid #f0f0f0;
+  padding: 60px 6% 20px 6%;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+/* Contenedor Superior (Imagen y eslogan en medio) */
+.footer__top {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  max-width: 800px;
+  margin: 0 auto 40px auto; /* Centra el bloque y añade espacio abajo */
+}
+
+.footer__banner-img {
+  width: 100%;
+  height: auto;
+  max-width: 650px; /* Tamaño ideal para que luzca la ilustración en el centro */
+  display: block;
+  margin-bottom: 20px;
+  border-radius: 8px;
+}
+
+.footer__text--center {
+  font-size: 15px;
+  max-width: 500px;
+  margin: 0 auto;
+}
+
+/* Contenedor Inferior (Columnas una al lado de la otra) */
+.footer__bottom-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  max-width: 600px;
+  margin: 0 auto;
+  gap: 80px; /* Espaciado generoso entre Navegación y Contacto */
+  border-top: 1px solid #f5f5f5; /* Línea divisoria muy sutil interna */
+  padding-top: 40px;
+}
+
+.footer__column {
+  flex: 1;
+  min-width: 200px;
+  text-align: center; /* Centra los textos de las columnas para armonizar con el bloque superior */
+}
+
+.footer__title {
+  font-size: 15px;
+  font-weight: 700;
+  color: #1a1a1a;
+  margin-top: 0;
+  margin-bottom: 20px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.footer__text {
+  font-size: 14px;
+  color: #555555;
+  line-height: 1.6;
+  margin-bottom: 12px;
+}
+
+.footer__links {
+  list-style: none;
+  padding: 0;
+}
+
+.footer__links li {
+  margin-bottom: 10px;
+}
+
+.footer__links a {
+  font-size: 14px;
+  color: #555555;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.footer__links a:hover {
+  color: #7ec876;
+}
+
+/* Anula la línea verde animada en los enlaces del footer */
+.footer a::after {
+  display: none !important;
+}
+
+.footer__socials {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  margin-top: 15px;
+}
+
+.footer__icon {
+  font-size: 20px;
+  text-decoration: none;
+  transition: transform 0.2s ease;
+}
+
+.footer__icon:hover {
+  transform: scale(1.15);
+}
+
+/* Barra inferior del copyright */
+.footer__copyright {
+  border-top: 1px solid #f0f0f0;
+  margin-top: 40px;
+  padding-top: 20px;
+  text-align: center;
+}
+
+.footer__copyright p {
+  font-size: 12px;
+  color: #888888;
+  margin-bottom: 0;
+}
+
+/* --- Botones de Filtro para Páginas de Categoría --- */
+.filtros-container {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+
+.btn-filtro {
+  background-color: #ffffff;
+  color: #555555;
+  border: 2px solid #e0e0e0;
+  padding: 8px 20px;
+  border-radius: 20px;
+  font-family: 'Segoe UI', sans-serif;
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-filtro:hover {
+  border-color: #7ec876;
+  color: #7ec876;
+}
+
+.btn-filtro.active {
+  background-color: #7ec876;
+  border-color: #7ec876;
+  color: #ffffff;
+}
+
+/* ==========================================
+   11. FORMULARIO DE ADOPCIÓN (REQUISITOS)
+   ========================================== */
+.formulario-adopcion {
+  padding: 40px 0 80px 0;
+}
+
+.form-card {
+  background-color: #ffffff;
+  max-width: 650px;
+  margin: 0 auto;
+  padding: 40px;
+  border-radius: 12px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+}
+
+.form-title {
+  font-size: 24px;
+  color: #1a1a1a;
+  text-align: center;
+  margin-bottom: 8px;
+}
+
+.form-subtitle {
+  font-size: 14px;
+  color: #666666;
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 20px;
+}
+
+.form-group-double {
+  display: flex;
+  gap: 20px;
+}
+
+.form-group-double .form-group {
+  flex: 1;
+}
+
+.form-label {
+  font-size: 14px;
+  font-weight: 600;
+  color: #333333;
+  margin-bottom: 8px;
+}
+
+.form-input {
+  width: 100%;
+  padding: 12px 16px;
+  border: 1px solid #cccccc;
+  border-radius: 6px;
+  font-size: 14px;
+  font-family: inherit;
+  transition: border-color 0.2s, background-color 0.2s;
+  outline: none;
+}
+
+.form-input:focus {
+  border-color: #7ec876;
+}
+
+.form-textarea {
+  resize: vertical;
+}
+
+.btn-submit {
+  width: 100%;
+  margin-top: 10px;
+  font-size: 16px;
+}
+
+@media (max-width: 600px) {
+  .form-group-double {
+    flex-direction: column;
+    gap: 0;
+  }
+}
+
+/* ==========================================
+   CORRECCIÓN: PÁGINA SOBRE NOSOTROS
+   ========================================== */
+.nosotros-historia {
+  padding: 40px 0 60px 0;
+}
+
+.nosotros__grid {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 50px;
+  max-width: 1100px; /* Limita el ancho máximo para que no se separen tanto */
+  margin: 0 auto;    /* Centra la sección en la pantalla */
+}
+
+.nosotros__texto {
+  flex: 1;
+  max-width: 550px; /* Le da buen espacio al texto para respirar */
+}
+
+.nosotros__subtitulo {
+  font-size: 32px;
+  font-weight: 700;
+  color: #1a1a1a;   /* Negro/Gris oscuro bien marcado */
+  margin-bottom: 20px;
+}
+
+.nosotros__parrafo {
+  font-size: 16px;
+  color: #333333;   /* Más oscuro para contrastar bien con el fondo de huellas */
+  line-height: 1.7;
+  margin-bottom: 18px;
+}
+
+.nosotros__imagen-container {
+  flex: 1;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.nosotros__img {
+  width: 100%;
+  max-width: 480px;
+  height: auto;
+  border-radius: 16px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+  object-fit: cover;
+}
+
+/* Cifras de Impacto */
+.nosotros-impacto {
+  background-color: #f7f9f6;
+  padding: 50px 0;
+  margin-bottom: 40px;
+}
+
+.impacto__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 24px;
+  text-align: center;
+}
+
+.impacto__card {
+  background: #ffffff;
+  padding: 24px;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.impacto__numero {
+  display: block;
+  font-size: 32px;
+  font-weight: 700;
+  color: #7ec876;
+  margin-bottom: 6px;
+}
+
+.impacto__label {
+  font-size: 14px;
+  color: #666666;
+  font-weight: 500;
+}
+
+@media (max-width: 900px) {
+  .nosotros__grid {
+    flex-direction: column;
+    gap: 30px;
+    text-align: center;
+  }
+
+  .nosotros__texto {
+    max-width: 100%;
+  }
+
+  .nosotros__imagen-container {
+    justify-content: center;
+  }
+}
+
+/* Estilos para el contenedor de redes */
+.footer__socials {
+  display: flex;
+  gap: 15px;
+  margin-top: 15px;
+}
+
+/* Estilos de cada icono */
+.footer__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  background-color: #f0f0f0;
+  color: #333333;
+  border-radius: 50%;
+  text-decoration: none;
+  font-size: 16px;
+  transition: background-color 0.3s, color 0.3s, transform 0.2s;
+}
+
+/* Efectos al pasar el mouse por encima */
+.footer__icon:hover {
+  background-color: #7ec876;
+  color: #ffffff;
+  transform: translateY(-3px);
+}
+
+/* Alineación e interlineado de la información de contacto */
+.footer__contact-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+  color: #333333;
+}
+
+/* Estilo para los iconos de ubicación y correo */
+.footer__contact-icon {
+  color: #7ec876; /* Color verde del proyecto */
+  font-size: 16px;
+  width: 20px; /* Ancho fijo para mantenerlos alineados */
+  text-align: center;
+}
+
+/* Enlace del correo */
+.footer__email-link {
+  color: inherit;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.footer__email-link:hover {
+  color: #7ec876;
+  text-decoration: underline;
+}
+
+/* ==========================================
+   MARCA DE AGUA / FIRMA FLOTANTE
+   ========================================== */
+.watermark-portfolio {
+  position: fixed;
+  bottom: 15px;
+  right: 15px;
+  background-color: rgba(0, 0, 0, 0.65);
+  color: #ffffff;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 11px;
+  letter-spacing: 0.5px;
+  backdrop-filter: blur(4px);
+  z-index: 9999;
+  pointer-events: none; /* Permite hacer clic a través de ella si estorba */
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  transition: opacity 0.3s ease;
+}
+
+.watermark-portfolio strong {
+  color: #7ec876; /* Color verde característico del proyecto */
+  font-weight: 600;
+}
+
+/* Opcional: Ocultar o reducir en pantallas muy pequeñas */
+@media (max-width: 480px) {
+  .watermark-portfolio {
+    font-size: 10px;
+    padding: 4px 8px;
+    bottom: 10px;
+    right: 10px;
+  }
+}

@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="shortcut icon" href="img/Favicon.png" type="image/x-icon">
+  <link rel="stylesheet" href="styles.css">
+  <title>Otros Animales en Adopción - Refugio Amigo</title>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <nav class="nav">
+      <a href="index.html" class="nav__logo">
+        <img src="img/Logo-header (1).png" alt="Refugio Amigo" style="width: 100px;">
+      </a>
+
+      <ul class="nav__list">
+        <li class="nav__item"><a class="nav__link" href="index.html">INICIO</a></li>
+        
+        <li class="nav__item nav__item--dropdown">
+          <a class="nav__link" href="#">MASCOTAS ▼</a>
+          <ul class="nav__dropdown">
+            <li><a href="perros.html">Perros</a></li>
+            <li><a href="gatos.html">Gatos</a></li>
+            <li><a href="otros.html">Otros animales</a></li>
+          </ul>
+        </li>
+
+        <li class="nav__item"><a class="nav__link" href="requisitos.html">REQUISITOS</a></li>
+        <li class="nav__item"><a class="nav__link" href="nosotros.html">SOBRE EL REFUGIO</a></li>
+        
+        <li class="nav__item nav__item--dropdown">
+          <a class="nav__link" href="#">REPORTAR ▼</a>
+          <ul class="nav__dropdown">
+            <li><a href="reportar-perdida.html">Mascota Perdida</a></li>
+            <li><a href="reportar-encontrado.html">Animal Encontrado</a></li>
+            <li><a href="reportar-maltrato.html">Caso de Maltrato</a></li>
+          </ul>
+        </li>
+      </ul>
+
+      <button class="nav__btn" onclick="window.location.href='donar.html'">DONAR</button>
+    </nav>
+  </header>
+
+  <main class="main-content">
+
+    <!-- Encabezado de Categoría -->
+    <section class="categoria-header">
+      <div class="contenedor">
+        <h1 class="section__title" style="margin-top: 40px; margin-bottom: 10px;">Otros Animales en Adopción</h1>
+        <p style="text-align: center; color: #555555; max-width: 600px; margin: 0 auto 30px auto;">
+          Conejos, cobayas y otros pequeños compañeros que también buscan un hogar amoroso y responsable.
+        </p>
+
+        <!-- Botones de Filtro (Especie) -->
+        <div class="filtros-container">
+          <button class="btn-filtro active" data-filter="todos">Todos</button>
+          <button class="btn-filtro" data-filter="Conejo">Conejos</button>
+          <button class="btn-filtro" data-filter="Cobaya">Cobayas / Roedores</button>
+          <button class="btn-filtro" data-filter="Otros">Otros</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Grid de Otros Animales -->
+    <section class="mascotas-destacadas" style="padding-top: 20px;">
+      <div class="contenedor">
+        <div class="mascotas__grid" id="otros-grid">
+          
+          <!-- Animal 1: Conejo -->
+          <article class="mascota__card" data-tamano-card="Conejo">
+            <div class="mascota__image-container">
+              <img src="img/conejo1.png" alt="Tambor" class="mascota__img">
+            </div>
+            <div class="mascota__info">
+              <h3 class="mascota__name">Tambor</h3>
+              <p class="mascota__desc">Un tierno conejo de orejas caídas muy dócil.</p>
+              <a href="#" class="mascota__link"
+                 data-nombre="Tambor"
+                 data-edad="1 año"
+                 data-raza="Conejo Belier"
+                 data-tamano="Pequeño"
+                 data-caracter="Tranquilo, dócil y acostumbrado al contacto humano"
+                 data-historia="Tambor fue rescatado de un abandono en un parque. Le encanta comer heno fresco y convivir en espacios limpios y seguros."
+                 data-imagen="img/conejo1.png">Ver perfil</a>
+            </div>
+          </article>
+
+          <!-- Animal 2: Cobaya -->
+          <article class="mascota__card" data-tamano-card="Cobaya">
+            <div class="mascota__image-container">
+              <img src="img/cobaya1.png" alt="Pipas" class="mascota__img">
+            </div>
+            <div class="mascota__info">
+              <h3 class="mascota__name">Pipas</h3>
+              <p class="mascota__desc">Cobaya tricolor curiosa y de sonidos amigables.</p>
+              <a href="#" class="mascota__link"
+                 data-nombre="Pipas"
+                 data-edad="8 meses"
+                 data-raza="Cobaya Doméstica"
+                 data-tamano="Pequeño"
+                 data-caracter="Sociable, curiosa y muy tranquila"
+                 data-historia="Pipas busca una familia que le brinde un espacio amplio para explorar y verduras frescas todos los días."
+                 data-imagen="img/cobaya1.png">Ver perfil</a>
+            </div>
+          </article>
+
+          <!-- Animal 3: Conejo -->
+          <article class="mascota__card" data-tamano-card="Conejo">
+            <div class="mascota__image-container">
+              <img src="img/conejo2.png" alt="Algodón" class="mascota__img">
+            </div>
+            <div class="mascota__info">
+              <h3 class="mascota__name">Algodón</h3>
+              <p class="mascota__desc">Conejo blanco de pelaje esponjoso y suave.</p>
+              <a href="#" class="mascota__link"
+                 data-nombre="Algodón"
+                 data-edad="1 año y medio"
+                 data-raza="Conejo Enano"
+                 data-tamano="Pequeño"
+                 data-caracter="Limpio, independiente y explorador"
+                 data-historia="Algodón ya sabe usar su esquinero para sus necesidades. Es ideal para un hogar tranquilo sin ruidos fuertes."
+                 data-imagen="img/conejo2.png">Ver perfil</a>
+            </div>
+          </article>
+
+          <!-- Animal 4: Otros (Hurón) -->
+          <article class="mascota__card" data-tamano-card="Otros">
+            <div class="mascota__image-container">
+              <img src="img/huron1.png" alt="Niko" class="mascota__img">
+            </div>
+            <div class="mascota__info">
+              <h3 class="mascota__name">Niko</h3>
+              <p class="mascota__desc">Un hurón juguetón, activo y muy curioso.</p>
+              <a href="#" class="mascota__link"
+                 data-nombre="Niko"
+                 data-edad="2 años"
+                 data-raza="Hurón Doméstico"
+                 data-tamano="Pequeño"
+                 data-caracter="Súper enérgico, divertido y sociable"
+                 data-historia="Niko requiere de un dueño experimentado con la especie que le garantice horas de juego fuera de su recinto."
+                 data-imagen="img/huron1.png">Ver perfil</a>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- MODAL PARA PERFILES -->
+  <div id="modal-perfil" class="modal">
+    <div class="modal__content">
+      <span class="modal__close">&times;</span>
+      <div class="modal__body">
+        <div class="modal__image-container">
+          <img src="" alt="" class="modal__img">
+        </div>
+        <div class="modal__info">
+          <h2 class="modal__name"></h2>
+          <span class="modal__badge">En adopción</span>
+          <table class="modal__table">
+            <tr><td><strong>Edad:</strong></td><td class="td-edad"></td></tr>
+            <tr><td><strong>Especie/Raza:</strong></td><td class="td-raza"></td></tr>
+            <tr><td><strong>Tamaño:</strong></td><td class="td-tamano"></td></tr>
+            <tr><td><strong>Carácter:</strong></td><td class="td-caracter"></td></tr>
+          </table>
+          <p class="modal__story"></p>
+          <button class="btn btn--primary modal__btn">Iniciar proceso de adopción</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer__top">
+      <img src="img/footer.png" alt="Mascotas de Refugio Amigo" class="footer__banner-img">
+      <p class="footer__text footer__text--center">Dándoles una segunda oportunidad a quienes más lo necesitan. Amor, respeto y cuidado animal.</p>
+    </div>
+    <div class="footer__bottom-grid">
+      <div class="footer__column">
+        <h4 class="footer__title">Navegación</h4>
+        <ul class="footer__links">
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="perros.html">Perros</a></li>
+          <li><a href="gatos.html">Gatos</a></li>
+          <li><a href="otros.html">Otros Animales</a></li>
+          <li><a href="requisitos.html">Requisitos</a></li>
+        </ul>
+      </div>
+      <div class="footer__column">
+        <h4 class="footer__title">Contacto</h4>
+        
+        <!-- Ubicación -->
+        <p class="footer__contact-item">
+          <i class="fa-solid fa-location-dot footer__contact-icon"></i>
+          <span>Guadalajara, Jalisco, México</span>
+        </p>
+
+        <!-- Correo -->
+        <p class="footer__contact-item">
+          <i class="fa-solid fa-envelope footer__contact-icon"></i>
+          <a href="mailto:contacto@refugioamigo.org" class="footer__email-link">contacto@refugioamigo.org</a>
+        </p>
+        
+        <!-- Redes Sociales -->
+        <div class="footer__socials">
+          <a href="#" class="footer__icon" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="#" class="footer__icon" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#" class="footer__icon" aria-label="X"><i class="fa-brands fa-x-twitter"></i></a>
+        </div>
+      </div>
+    </div>
+    <div class="footer__copyright">
+      <p>&copy; 2026 Refugio Amigo. Todos los derechos reservados.</p>
+    </div>
+  </footer>
+
+  <!-- SCRIPT UNIFICADO (Filtros + Modal + Redirección) -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const modal = document.getElementById('modal-perfil');
+      const btnCerrar = document.querySelector('.modal__close');
+      const enlacesVerPerfil = document.querySelectorAll('.mascota__link');
+      const btnAdoptarModal = document.querySelector('.modal__btn');
+
+      const modalImg = document.querySelector('.modal__img');
+      const modalName = document.querySelector('.modal__name');
+      const tdEdad = document.querySelector('.td-edad');
+      const tdRaza = document.querySelector('.td-raza');
+      const tdTamano = document.querySelector('.td-tamano');
+      const tdCaracter = document.querySelector('.td-caracter');
+      const modalStory = document.querySelector('.modal__story');
+
+      let mascotaSeleccionada = '';
+
+      // Apertura de Modal
+      enlacesVerPerfil.forEach(enlace => {
+        enlace.addEventListener('click', (e) => {
+          e.preventDefault();
+          
+          mascotaSeleccionada = enlace.getAttribute('data-nombre');
+          const edad = enlace.getAttribute('data-edad');
+          const raza = enlace.getAttribute('data-raza');
+          const tamano = enlace.getAttribute('data-tamano');
+          const caracter = enlace.getAttribute('data-caracter');
+          const historia = enlace.getAttribute('data-historia');
+          const imagen = enlace.getAttribute('data-imagen');
+
+          if (modalImg) { modalImg.src = imagen; modalImg.alt = mascotaSeleccionada; }
+          if (modalName) modalName.textContent = mascotaSeleccionada;
+          if (tdEdad) tdEdad.textContent = edad;
+          if (tdRaza) tdRaza.textContent = raza;
+          if (tdTamano) tdTamano.textContent = tamano;
+          if (tdCaracter) tdCaracter.textContent = caracter;
+          if (modalStory) modalStory.textContent = historia;
+
+          if (modal) modal.style.display = 'flex';
+        });
+      });
+
+      // Redirección al formulario
+      if (btnAdoptarModal) {
+        btnAdoptarModal.addEventListener('click', () => {
+          window.location.href = `requisitos.html?mascota=${encodeURIComponent(mascotaSeleccionada)}`;
+        });
+      }
+
+      // Cierre de Modal
+      if (btnCerrar) {
+        btnCerrar.addEventListener('click', () => { modal.style.display = 'none'; });
+      }
+
+      window.addEventListener('click', (e) => {
+        if (e.target === modal) modal.style.display = 'none';
+      });
+
+      // Filtrado por Especie
+      const filtros = document.querySelectorAll('.btn-filtro');
+      const tarjetas = document.querySelectorAll('.mascota__card');
+
+      filtros.forEach(btn => {
+        btn.addEventListener('click', () => {
+          filtros.forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          
+          const filtro = btn.getAttribute('data-filter');
+          
+          tarjetas.forEach(card => {
+            const especieCard = card.getAttribute('data-tamano-card');
+            if (filtro === 'todos' || especieCard === filtro) {
+              card.style.display = 'block';
+            } else {
+              card.style.display = 'none';
+            }
+          });
+        });
+      });
+    });
+  </script>
+
+  <!-- Marca de agua / Firma de Portafolio -->
+  <div class="watermark-portfolio">
+    <span>Desarrollado por <strong>Luis Dominguez</strong> | Portafolio 2026</span>
+  </div>
+</body>
+</html>

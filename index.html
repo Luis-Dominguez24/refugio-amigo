@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="shortcut icon" href="img/Favicon.png" type="image/x-icon">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="styles.css">
+  <title>Refugio Amigo</title>
+</head>
+<body>
+
+  <header>
+    <nav class="nav">
+      <a href="#" class="nav__logo">
+        <img src="img/Logo-header (1).png" alt="Refugio Amigo" style="width: 100px;">
+      </a>
+
+      <ul class="nav__list">
+        <li class="nav__item"><a class="nav__link" href="">INICIO</a></li>
+        
+        <li class="nav__item nav__item--dropdown">
+          <a class="nav__link" href="#">MASCOTAS ▼</a>
+          <ul class="nav__dropdown">
+            <li><a href="Perros.html">Perros</a></li>
+            <li><a href="gatos.html">Gatos</a></li>
+            <li><a href="otros.html">Otros animales</a></li>
+          </ul>
+        </li>
+
+        <li class="nav__item"><a class="nav__link" href="requisitos.html">REQUISITOS</a></li>
+        <li class="nav__item"><a class="nav__link" href="nosotros.html">SOBRE EL REFUGIO</a></li>
+        
+        <li class="nav__item nav__item--dropdown">
+          <a class="nav__link" href="#">REPORTAR ▼</a>
+          <ul class="nav__dropdown">
+            <li><a href="reportar-perdida.html">Mascota Perdida</a></li>
+            <li><a href="reportar-encontrado.html">Animal Encontrado</a></li>
+            <li><a href="reportar-maltrato.html">Caso de Maltrato</a></li>
+          </ul>
+        </li>
+      </ul>
+
+      <button class="nav__btn" onclick="window.location.href='donar.html'">DONAR</button>
+    </nav>
+  </header>
+
+  <main class="main-content">
+
+    <section class="hero">
+      <div class="hero__container">
+        <div class="hero__texts">
+          <h1 class="hero__title">Encuentra a tu compañero de vida</h1>
+          <p class="hero__subtitle">Cientos de animales rescatados esperan una segunda oportunidad. ¿Nos ayudas a cambiar su destino?</p>
+          <div class="hero__cta">
+            <a href="requisitos.html" class="btn btn--primary">Adoptar ahora</a>
+            <a href="nosotros.html" class="btn btn--secondary">Saber más</a>
+          </div>
+        </div>
+        <div class="hero__image-container">
+          <img src="img/perro-bienvenida.png" alt="Perro feliz" class="hero__img">
+        </div>
+      </div>
+    </section>
+
+    <section class="mascotas-destacadas">
+      <div class="contenedor">
+        <h2 class="section__title">Conoce a algunos de nuestros amigos</h2>
+        
+        <!-- El contenedor del Grid -->
+        <div class="mascotas__grid">
+          
+          <!-- Tarjeta de Luna (Schnauzer) -->
+          <article class="mascota__card">
+            <div class="mascota__image-container">
+              <img src="img/Schnauzer (1).png" alt="Luna" class="mascota__img">
+            </div>
+            <div class="mascota__info">
+              <h3 class="mascota__name">Luna</h3>
+              <p class="mascota__desc">Juguetona cachorra de Schnauzer gris.</p>
+              <a href="#" class="mascota__link"
+                 data-nombre="Luna"
+                 data-edad="1 año"
+                 data-raza="Schnauzer gris"
+                 data-tamano="Mediano"
+                 data-caracter="Juguetona, cariñosa y muy sociable"
+                 data-historia="Luna fue rescatada en las calles de la ciudad buscando refugio de la lluvia. Es una perrita sumamente inteligente que ya sabe sentarse y le encanta convivir con otros perros y niños. ¡Solo necesita un hogar definitivo!"
+                 data-imagen="img/Schnauzer (1).png">Ver perfil</a>
+            </div>
+          </article>
+
+          <!-- Tarjeta de Simba (Gato) -->
+          <article class="mascota__card">
+            <div class="mascota__image-container">
+              <img src="img/calico (1).png" alt="Simba" class="mascota__img">
+            </div>
+            <div class="mascota__info">
+              <h3 class="mascota__name">Simba</h3>
+              <p class="mascota__desc">Gato Calico muy tranquilo y cariñoso.</p>
+              <a href="#" class="mascota__link"
+                 data-nombre="Simba"
+                 data-edad="2 años"
+                 data-raza="Calicó"
+                 data-tamano="Pequeño"
+                 data-caracter="Tranquilo, dormilón y muy noble"
+                 data-historia="Simba apareció una mañana en el jardín del refugio buscando comida. Es el rey de las siestas eternas, le fascina que le acaricien la barbilla y se lleva de maravilla con todos los felinos del lugar."
+                 data-imagen="img/calico (1).png">Ver perfil</a>
+            </div>
+          </article>
+
+          <!-- Tarjeta de Max (Pug) -->
+          <article class="mascota__card">
+            <div class="mascota__image-container">
+              <img src="img/pug (1).png" alt="Max" class="mascota__img">
+            </div>
+            <div class="mascota__info">
+              <h3 class="mascota__name">Max</h3>
+              <p class="mascota__desc">Un pequeño torbellino de amor y alegría.</p>
+              <a href="#" class="mascota__link"
+                 data-nombre="Max"
+                 data-edad="10 meses"
+                 data-raza="Pug"
+                 data-tamano="Pequeño"
+                 data-caracter="Juguetón, sociable y perfecto para familias"
+                 data-historia="Max fue entregado voluntariamente porque sus anteriores dueños no tenían tiempo para él. Es increíblemente carismático, ama seguirte a todas partes y su pasatiempo favorito es atrapar pelotas de tenis."
+                 data-imagen="img/pug (1).png">Ver perfil</a>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <section class="how-to-help">
+    <div class="contenedor">
+      <h2 class="section__title">¿Cómo puedes formar parte del cambio?</h2>
+      
+      <div class="help-grid">
+        <!-- Tarjeta 1: Adoptar/Apadrinar -->
+        <article class="help-card">
+          <div class="help-card__icon">🐾</div>
+          <h3 class="help-card__title">Apadrina</h3>
+          <p class="help-card__desc">¿No puedes adoptar? Conviértete en el padrino de una mascota cubriendo sus gastos mensuales de alimento y salud mientras encuentra un hogar.</p>
+          <a href="apadrina.html" class="btn btn--secondary">Saber más</a>
+        </article>
+
+        <!-- Tarjeta 2: Donar -->
+        <article class="help-card">
+          <div class="help-card__icon">💖</div>
+          <h3 class="help-card__title">Donaciones</h3>
+          <p class="help-card__desc">Cada peso cuenta. Tus donaciones económicas o en especie (alimento, cobijas, juguetes) nos ayudan a seguir rescatando a más animales.</p>
+          <button class="btn btn--primary nav__btn" style="width: auto; margin: 0 auto;" onclick="window.location.href='donar.html'">Donar ahora</button>
+        </article>
+
+        <!-- Tarjeta 3: Voluntariado -->
+        <article class="help-card">
+          <div class="help-card__icon">🏡</div>
+          <h3 class="help-card__title">Voluntariado</h3>
+          <p class="help-card__desc">Regálales un poco de tu tiempo. Ayúdanos en el refugio paseando perros, limpiando áreas o apoyando en nuestros eventos de adopción.</p>
+          <a href="voluntariado.html" class="btn btn--secondary">Unirse al equipo</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  </main>
+
+  <!-- Estructura Única del Modal de Perfil -->
+  <div id="modal-perfil" class="modal">
+    <div class="modal__content">
+      <!-- Botón para cerrar (X) -->
+      <span class="modal__close">&times;</span>
+      
+      <div class="modal__body">
+        <!-- Izquierda: Imagen de la mascota (Cambia dinámicamente) -->
+        <div class="modal__image-container">
+          <img src="img/Schnauzer (1).png" alt="Mascota en detalle" class="modal__img">
+        </div>
+        
+        <!-- Derecha: Información detallada (Cambia dinámicamente) -->
+        <div class="modal__info">
+          <h2 class="modal__name">Luna</h2>
+          <span class="modal__badge">En adopción</span>
+          
+          <table class="modal__table">
+            <tr>
+              <td><strong>Edad:</strong></td>
+              <td>1 año</td>
+            </tr>
+            <tr>
+              <td><strong>Raza:</strong></td>
+              <td>Schnauzer gris</td>
+            </tr>
+            <tr>
+              <td><strong>Tamaño:</strong></td>
+              <td>Mediano</td>
+            </tr>
+            <tr>
+              <td><strong>Carácter:</strong></td>
+              <td>Juguetona, cariñosa y muy sociable</td>
+            </tr>
+          </table>
+          
+          <p class="modal__story">
+            Luna fue rescatada en las calles de la ciudad buscando refugio de la lluvia. Es una perrita sumamente inteligente que ya sabe sentarse y le encanta convivir con otros perros y niños. ¡Solo necesita un hogar definitivo!
+          </p>
+          
+          <a href="requisitos.html?mascota=Simba" class="btn btn--primary" style="display: block; text-align: center; text-decoration: none;">
+            Iniciar proceso de adopción
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+    
+  <script src="script.js"></script>
+
+  <footer class="footer">
+    <div class="footer__container">
+      
+      <footer class="footer">
+    <!-- Bloque Superior: Imagen y Eslogan Centrados -->
+    <div class="footer__top">
+      <img src="img/footer.png" alt="Mascotas de Refugio Amigo" class="footer__banner-img">
+      <p class="footer__text footer__text--center">Dándoles una segunda oportunidad a quienes más lo necesitan. Amor, respeto y cuidado animal.</p>
+    </div>
+
+    <!-- Bloque Inferior: Columnas de Navegación y Contacto -->
+    <div class="footer__bottom-grid">
+      
+      <!-- Columna 1: Enlaces Rápidos -->
+      <div class="footer__column">
+        <h4 class="footer__title">Navegación</h4>
+        <ul class="footer__links">
+          <li><a href="#">Inicio</a></li>
+          <li><a href="#">Mascotas</a></li>
+          <li><a href="#">Requisitos</a></li>
+          <li><a href="#">Sobre el Refugio</a></li>
+        </ul>
+      </div>
+
+      <!-- Columna 2: Contacto y Redes -->
+      <div class="footer__column">
+          <h4 class="footer__title">Contacto</h4>
+          
+          <!-- Ubicación -->
+          <p class="footer__contact-item">
+            <i class="fa-solid fa-location-dot footer__contact-icon"></i>
+            <span>Guadalajara, Jalisco, México</span>
+          </p>
+
+          <!-- Correo -->
+          <p class="footer__contact-item">
+            <i class="fa-solid fa-envelope footer__contact-icon"></i>
+            <a href="mailto:contacto@refugioamigo.org" class="footer__email-link">contacto@refugioamigo.org</a>
+          </p>
+          
+          <!-- Redes Sociales -->
+          <div class="footer__socials">
+            <a href="#" class="footer__icon" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#" class="footer__icon" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#" class="footer__icon" aria-label="X"><i class="fa-brands fa-x-twitter"></i></a>
+          </div>
+        </div>
+
+    </div>
+
+    <!-- Barra de Copyright inferior -->
+    <div class="footer__copyright">
+      <p>&copy; 2026 Refugio Amigo. Todos los derechos reservados.</p>
+    </div>
+  </footer>
+
+  <!-- Marca de agua / Firma de Portafolio -->
+  <div class="watermark-portfolio">
+    <span>Desarrollado por <strong>Luis Dominguez</strong> | Portafolio 2026</span>
+  </div>
+</body>
+</html>

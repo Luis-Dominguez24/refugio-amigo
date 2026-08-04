@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="shortcut icon" href="img/Favicon.png" type="image/x-icon">
+  <link rel="stylesheet" href="styles.css">
+  <title>Apadrina una Mascota - Refugio Amigo</title>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <nav class="nav">
+      <a href="index.html" class="nav__logo">
+        <img src="img/Logo-header (1).png" alt="Refugio Amigo" style="width: 100px;">
+      </a>
+
+      <ul class="nav__list">
+        <li class="nav__item"><a class="nav__link" href="index.html">INICIO</a></li>
+        
+        <li class="nav__item nav__item--dropdown">
+          <a class="nav__link" href="#">MASCOTAS ▼</a>
+          <ul class="nav__dropdown">
+            <li><a href="perros.html">Perros</a></li>
+            <li><a href="gatos.html">Gatos</a></li>
+            <li><a href="otros.html">Otros animales</a></li>
+          </ul>
+        </li>
+
+        <li class="nav__item"><a class="nav__link" href="requisitos.html">REQUISITOS</a></li>
+        <li class="nav__item"><a class="nav__link" href="nosotros.html">SOBRE EL REFUGIO</a></li>
+        
+        <li class="nav__item nav__item--dropdown">
+          <a class="nav__link" href="#">REPORTAR ▼</a>
+          <ul class="nav__dropdown">
+            <li><a href="reportar-perdida.html">Mascota Perdida</a></li>
+            <li><a href="reportar-encontrado.html">Animal Encontrado</a></li>
+            <li><a href="reportar-maltrato.html">Caso de Maltrato</a></li>
+          </ul>
+        </li>
+      </ul>
+
+      <button class="nav__btn" onclick="window.location.href='donar.html'">DONAR</button>
+    </nav>
+  </header>
+
+  <main class="main-content">
+
+    <!-- Encabezado -->
+    <section class="categoria-header">
+      <div class="contenedor">
+        <h1 class="section__title" style="margin-top: 40px; margin-bottom: 10px;">Apadrina una Mascota 🐾</h1>
+        <p style="text-align: center; color: #555555; max-width: 650px; margin: 0 auto 40px auto;">
+          ¿No puedes adoptar en este momento? Conviértete en el padrino de uno de nuestros rescatados y cubre sus gastos mensuales de alimento, salud o mantenimiento mientras encuentra una familia.
+        </p>
+      </div>
+    </section>
+
+    <!-- Opciones / Planes de Apadrinamiento -->
+    <section class="how-to-help" style="padding-top: 0;">
+      <div class="contenedor">
+        <h2 class="section__title" style="font-size: 24px; margin-bottom: 30px;">Elige tu forma de apadrinar</h2>
+        
+        <div class="help-grid">
+          
+          <article class="help-card" style="border: 2px solid #e0e0e0; transition: transform 0.2s;">
+            <div class="help-card__icon">🥣</div>
+            <h3 class="help-card__title">Padrino Alimento</h3>
+            <p class="help-card__desc">Aporta mensualmente para cubrir la croqueta y alimentación especializada de tu ahijado.</p>
+            <span style="display: block; font-weight: 700; color: #7ec876; font-size: 20px; margin: 15px 0;">$200 MXN / mes</span>
+          </article>
+
+          <article class="help-card" style="border: 2px solid #7ec876; box-shadow: 0 4px 12px rgba(0,0,0,0.08);">
+            <div class="help-card__icon">🩺</div>
+            <h3 class="help-card__title">Padrino Salud & Alimento</h3>
+            <p class="help-card__desc">Cubre alimento, vacunas, desparasitaciones y revisiones médicas de rutina.</p>
+            <span style="display: block; font-weight: 700; color: #7ec876; font-size: 20px; margin: 15px 0;">$400 MXN / mes</span>
+          </article>
+
+          <article class="help-card" style="border: 2px solid #e0e0e0; transition: transform 0.2s;">
+            <div class="help-card__icon">⭐</div>
+            <h3 class="help-card__title">Padrino Total</h3>
+            <p class="help-card__desc">Cuidado integral: alimento, atención veterinaria, estética y juguetes.</p>
+            <span style="display: block; font-weight: 700; color: #7ec876; font-size: 20px; margin: 15px 0;">$700 MXN / mes</span>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Formulario de Registro -->
+    <section class="formulario-adopcion" style="margin-top: 20px;">
+      <div class="contenedor">
+        <div class="form-card" style="max-width: 700px;">
+          <h2 class="form-title">Formulario de Registro de Padrino</h2>
+          <p class="form-subtitle">Déjanos tus datos para ponernos en contacto y enviarte reportes mensuales de tu ahijado.</p>
+
+          <form id="godfather-form">
+            
+            <div class="form-group-double">
+              <div class="form-group">
+                <label for="nombre-padrino" class="form-label">Nombre Completo:</label>
+                <input type="text" id="nombre-padrino" class="form-input" placeholder="Tu nombre" required>
+              </div>
+
+              <div class="form-group">
+                <label for="email-padrino" class="form-label">Correo Electrónico:</label>
+                <input type="email" id="email-padrino" class="form-input" placeholder="correo@ejemplo.com" required>
+              </div>
+            </div>
+
+            <div class="form-group-double">
+              <div class="form-group">
+                <label for="tel-padrino" class="form-label">Teléfono / WhatsApp:</label>
+                <input type="tel" id="tel-padrino" class="form-input" placeholder="33 0000 0000" required>
+              </div>
+
+              <div class="form-group">
+                <label for="tipo-plan" class="form-label">Tipo de Apadrinamiento:</label>
+                <select id="tipo-plan" class="form-input" required>
+                  <option value="" disabled selected>Selecciona una opción</option>
+                  <option value="alimento">Padrino Alimento ($200 MXN/mes)</option>
+                  <option value="salud">Padrino Salud & Alimento ($400 MXN/mes)</option>
+                  <option value="total">Padrino Total ($700 MXN/mes)</option>
+                  <option value="libre">Aportación Voluntaria Libre</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="nombre-ahijado" class="form-label">¿Tienes en mente alguna mascota del refugio en particular? (Opcional):</label>
+              <input type="text" id="nombre-ahijado" class="form-input" placeholder="Ej. Firulais, Tambor, o asignación general">
+            </div>
+
+            <div class="form-group">
+              <label for="comentarios" class="form-label">Comentarios o Mensaje:</label>
+              <textarea id="comentarios" class="form-input form-textarea" rows="3" placeholder="Escribe cualquier duda o mensaje especial..."></textarea>
+            </div>
+
+            <button type="submit" class="btn btn--primary btn-submit" style="margin-top: 15px;">Quiero Apadrinar</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer__top">
+      <img src="img/footer.png" alt="Mascotas de Refugio Amigo" class="footer__banner-img">
+      <p class="footer__text footer__text--center">Dándoles una segunda oportunidad a quienes más lo necesitan. Amor, respeto y cuidado animal.</p>
+    </div>
+    <div class="footer__bottom-grid">
+      <div class="footer__column">
+        <h4 class="footer__title">Navegación</h4>
+        <ul class="footer__links">
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="perros.html">Perros</a></li>
+          <li><a href="gatos.html">Gatos</a></li>
+          <li><a href="otros.html">Otros Animales</a></li>
+          <li><a href="requisitos.html">Requisitos</a></li>
+          <li><a href="nosotros.html">Sobre el Refugio</a></li>
+        </ul>
+      </div>
+
+      <div class="footer__column">
+        <h4 class="footer__title">Contacto</h4>
+        
+        <!-- Ubicación -->
+        <p class="footer__contact-item">
+          <i class="fa-solid fa-location-dot footer__contact-icon"></i>
+          <span>Guadalajara, Jalisco, México</span>
+        </p>
+
+        <!-- Correo -->
+        <p class="footer__contact-item">
+          <i class="fa-solid fa-envelope footer__contact-icon"></i>
+          <a href="mailto:contacto@refugioamigo.org" class="footer__email-link">contacto@refugioamigo.org</a>
+        </p>
+        
+        <!-- Redes Sociales -->
+        <div class="footer__socials">
+          <a href="#" class="footer__icon" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="#" class="footer__icon" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#" class="footer__icon" aria-label="X"><i class="fa-brands fa-x-twitter"></i></a>
+        </div>
+      </div>
+      
+    </div>
+    <div class="footer__copyright">
+      <p>&copy; 2026 Refugio Amigo. Todos los derechos reservados.</p>
+    </div>
+  </footer>
+
+  <!-- SCRIPT CONFIRMACIÓN -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const form = document.getElementById('godfather-form');
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        alert('¡Muchas gracias por tu compromiso! Te contactaremos a la brevedad con los detalles de tu ahijado y las opciones de aportación.');
+        form.reset();
+      });
+    });
+  </script>
+
+  <!-- Marca de agua / Firma de Portafolio -->
+  <div class="watermark-portfolio">
+    <span>Desarrollado por <strong>Luis Dominguez</strong> | Portafolio 2026</span>
+  </div>
+</body>
+</html>

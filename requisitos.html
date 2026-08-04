@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="shortcut icon" href="img/Favicon.png" type="image/x-icon">
+  <link rel="stylesheet" href="styles.css">
+  <title>Requisitos de Adopción - Refugio Amigo</title>
+</head>
+<body>
+
+  <!-- HEADER IDENTICO -->
+  <header>
+    <nav class="nav">
+      <a href="index.html" class="nav__logo">
+        <img src="img/Logo-header (1).png" alt="Refugio Amigo" style="width: 100px;">
+      </a>
+
+      <ul class="nav__list">
+        <li class="nav__item"><a class="nav__link" href="index.html">INICIO</a></li>
+        
+        <li class="nav__item nav__item--dropdown">
+          <a class="nav__link" href="#">MASCOTAS ▼</a>
+          <ul class="nav__dropdown">
+            <li><a href="perros.html">Perros</a></li>
+            <li><a href="gatos.html">Gatos</a></li>
+            <li><a href="otros.html">Otros animales</a></li>
+          </ul>
+        </li>
+
+        <li class="nav__item"><a class="nav__link" href="requisitos.html">REQUISITOS</a></li>
+        <li class="nav__item"><a class="nav__link" href="nosotros.html">SOBRE EL REFUGIO</a></li>
+        
+        <li class="nav__item nav__item--dropdown">
+          <a class="nav__link" href="#">REPORTAR ▼</a>
+          <ul class="nav__dropdown">
+            <li><a href="reportar-perdida.html">Mascota Perdida</a></li>
+            <li><a href="reportar-encontrado.html">Animal Encontrado</a></li>
+            <li><a href="reportar-maltrato.html">Caso de Maltrato</a></li>
+          </ul>
+        </li>
+      </ul>
+
+      <button class="nav__btn" onclick="window.location.href='donar.html'">DONAR</button>
+    </nav>
+  </header>
+
+  <main class="main-content">
+    
+    <!-- Encabezado -->
+    <section class="categoria-header">
+      <div class="contenedor">
+        <h1 class="section__title" style="margin-top: 40px; margin-bottom: 10px;">Proceso de Adopción</h1>
+        <p style="text-align: center; color: #555555; max-width: 600px; margin: 0 auto 40px auto;">
+          Adoptar es un acto de amor y responsabilidad. Conoce los requisitos mínimos para asegurar el bienestar de tu futuro compañero.
+        </p>
+      </div>
+    </section>
+
+    <!-- Pasos / Requisitos -->
+    <section class="how-to-help" style="padding-top: 0;">
+      <div class="contenedor">
+        <div class="help-grid">
+          
+          <article class="help-card">
+            <div class="help-card__icon">📄</div>
+            <h3 class="help-card__title">1. Documentación</h3>
+            <p class="help-card__desc">Ser mayor de edad (INE/Pasaporte) y presentar un comprobante de domicilio reciente (no mayor a 3 meses).</p>
+          </article>
+
+          <article class="help-card">
+            <div class="help-card__icon">🏠</div>
+            <h3 class="help-card__title">2. Hogar Seguro</h3>
+            <p class="help-card__desc">Contar con un espacio propio o con autorización expresa del arrendador para tener mascotas.</p>
+          </article>
+
+          <article class="help-card">
+            <div class="help-card__icon">🤝</div>
+            <h3 class="help-card__title">3. Compromiso</h3>
+            <p class="help-card__desc">Aceptar el seguimiento post-adopción y garantizar los cuidados veterinarios y de alimentación necesarios.</p>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- FORMULARIO DE SOLICITUD -->
+    <section class="formulario-adopcion">
+      <div class="contenedor">
+        <div class="form-card">
+          <h2 class="form-title">Solicitud de Adopción</h2>
+          <p class="form-subtitle">Llena el siguiente formulario y nos pondremos en contacto contigo a la brevedad.</p>
+
+          <form id="adoption-form">
+            
+            <div class="form-group">
+              <label for="mascota-interes" class="form-label">Mascota de Interés:</label>
+              <input type="text" id="mascota-interes" name="mascota" class="form-input" placeholder="Ej. Luna, Max..." required>
+            </div>
+
+            <div class="form-group-double">
+              <div class="form-group">
+                <label for="nombre-completo" class="form-label">Nombre Completo:</label>
+                <input type="text" id="nombre-completo" class="form-input" placeholder="Tu nombre y apellidos" required>
+              </div>
+
+              <div class="form-group">
+                <label for="telefono" class="form-label">Teléfono de Contacto:</label>
+                <input type="tel" id="telefono" class="form-input" placeholder="33 0000 0000" required>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="correo" class="form-label">Correo Electrónico:</label>
+              <input type="email" id="correo" class="form-input" placeholder="ejemplo@correo.com" required>
+            </div>
+
+            <div class="form-group">
+              <label for="comentario" class="form-label">¿Por qué te gustaría adoptar a esta mascota?</label>
+              <textarea id="comentario" class="form-input form-textarea" rows="4" placeholder="Cuéntanos un poco sobre tu hogar y tu estilo de vida..."></textarea>
+            </div>
+
+            <button type="submit" class="btn btn--primary btn-submit">Enviar Solicitud</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer__top">
+      <img src="img/footer.png" alt="Mascotas de Refugio Amigo" class="footer__banner-img">
+      <p class="footer__text footer__text--center">Dándoles una segunda oportunidad a quienes más lo necesitan. Amor, respeto y cuidado animal.</p>
+    </div>
+    <div class="footer__bottom-grid">
+      <div class="footer__column">
+        <h4 class="footer__title">Navegación</h4>
+        <ul class="footer__links">
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="perros.html">Mascotas</a></li>
+          <li><a href="requisitos.html">Requisitos</a></li>
+          <li><a href="#">Sobre el Refugio</a></li>
+        </ul>
+      </div>
+      <div class="footer__column">
+        <h4 class="footer__title">Contacto</h4>
+        
+        <!-- Ubicación -->
+        <p class="footer__contact-item">
+          <i class="fa-solid fa-location-dot footer__contact-icon"></i>
+          <span>Guadalajara, Jalisco, México</span>
+        </p>
+
+        <!-- Correo -->
+        <p class="footer__contact-item">
+          <i class="fa-solid fa-envelope footer__contact-icon"></i>
+          <a href="mailto:contacto@refugioamigo.org" class="footer__email-link">contacto@refugioamigo.org</a>
+        </p>
+        
+        <!-- Redes Sociales -->
+        <div class="footer__socials">
+          <a href="#" class="footer__icon" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="#" class="footer__icon" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#" class="footer__icon" aria-label="X"><i class="fa-brands fa-x-twitter"></i></a>
+        </div>
+      </div>
+    </div>
+    <div class="footer__copyright">
+      <p>&copy; 2026 Refugio Amigo. Todos los derechos reservados.</p>
+    </div>
+  </footer>
+
+  <!-- SCRIPT LECTOR DE PARAMETROS URL -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // Leer parámetros de la URL (?mascota=Nombre)
+      const urlParams = new URLSearchParams(window.location.search);
+      const mascotaParam = urlParams.get('mascota');
+
+      const inputMascota = document.getElementById('mascota-interes');
+
+      if (mascotaParam && inputMascota) {
+        inputMascota.value = mascotaParam;
+        // Resaltar suavemente el campo completado
+        inputMascota.style.borderColor = '#7ec876';
+        inputMascota.style.backgroundColor = '#f4faf3';
+      }
+
+      // Confirmación de envío simulada
+      const form = document.getElementById('adoption-form');
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        alert('¡Gracias por tu interés! Hemos recibido tu solicitud de adopción y nos comunicaremos contigo muy pronto.');
+        form.reset();
+      });
+    });
+  </script>
+
+  <!-- Marca de agua / Firma de Portafolio -->
+  <div class="watermark-portfolio">
+    <span>Desarrollado por <strong>Luis Dominguez</strong> | Portafolio 2026</span>
+  </div>
+</body>
+</html>

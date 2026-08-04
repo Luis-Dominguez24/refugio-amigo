@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="shortcut icon" href="/Refugio Amigo/img/Favicon.png" type="image/x-icon">
+  <link rel="stylesheet" href="/Refugio Amigo/styles.css">
+  <title>Perros en Adopción - Refugio Amigo</title>
+</head>
+<body>
+
+  <!-- HEADER IDENTICO -->
+  <header>
+    <nav class="nav">
+      <a href="index.html" class="nav__logo">
+        <img src="/Refugio Amigo/img/Logo-header (1).png" alt="Refugio Amigo" style="width: 100px;">
+      </a>
+
+      <ul class="nav__list">
+        <li class="nav__item"><a class="nav__link" href="index.html">INICIO</a></li>
+        
+        <li class="nav__item nav__item--dropdown">
+          <a class="nav__link" href="#">MASCOTAS ▼</a>
+          <ul class="nav__dropdown">
+            <li><a href="perros.html">Perros</a></li>
+            <li><a href="gatos.html">Gatos</a></li>
+            <li><a href="otros.html">Otros animales</a></li>
+          </ul>
+        </li>
+
+        <li class="nav__item"><a class="nav__link" href="requisitos.html">REQUISITOS</a></li>
+        <li class="nav__item"><a class="nav__link" href="nosotros.html">SOBRE EL REFUGIO</a></li>
+        
+        <li class="nav__item nav__item--dropdown">
+          <a class="nav__link" href="#">REPORTAR ▼</a>
+          <ul class="nav__dropdown">
+            <li><a href="reportar-perdida.html">Mascota Perdida</a></li>
+            <li><a href="reportar-encontrado.html">Animal Encontrado</a></li>
+            <li><a href="reportar-maltrato.html">Caso de Maltrato</a></li>
+          </ul>
+        </li>
+      </ul>
+
+      <button class="nav__btn" onclick="window.location.href='donar.html'">DONAR</button>
+    </nav>
+  </header>
+
+  <main class="main-content">
+    
+    <!-- Encabezado de la Categoría -->
+    <section class="categoria-header">
+      <div class="contenedor">
+        <h1 class="section__title" style="margin-top: 40px; margin-bottom: 10px;">Perros en Adopción</h1>
+        <p style="text-align: center; color: #555555; max-width: 600px; margin: 0 auto 30px auto;">
+          Todos nuestros perros se entregan vacunados, desparasitados y esterilizados. ¡Encuentra a tu mejor amigo!
+        </p>
+        
+        <!-- Filtros rápidos de tamaño -->
+        <div class="filtros-container">
+          <button class="btn-filtro active" data-filter="todos">Todos</button>
+          <button class="btn-filtro" data-filter="Pequeño">Pequeños</button>
+          <button class="btn-filtro" data-filter="Mediano">Medianos</button>
+          <button class="btn-filtro" data-filter="Grande">Grandes</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Grid de Perros (12 Cards en total) -->
+    <section class="mascotas-destacadas" style="padding-top: 20px;">
+      <div class="contenedor">
+        <div class="mascotas__grid" id="perros-grid">
+          
+          <!-- Perro 1: Mediano -->
+          <article class="mascota__card" data-tamano-card="Mediano">
+            <div class="mascota__image-container">
+              <img src="img/Schnauzer (1).png" alt="Luna" class="mascota__img">
+            </div>
+            <div class="mascota__info">
+              <h3 class="mascota__name">Luna</h3>
+              <p class="mascota__desc">Juguetona cachorra de Schnauzer gris.</p>
+              <a href="#" class="mascota__link"
+                 data-nombre="Luna"
+                 data-edad="1 año"
+                 data-raza="Schnauzer"
+                 data-tamano="Mediano"
+                 data-caracter="Juguetona, cariñosa y muy sociable"
+                 data-historia="Luna fue rescatada en las calles buscando refugio de la lluvia. Es sumamente inteligente y le encanta convivir con otros perros y niños."
+                 data-imagen="img/Schnauzer (1).png">Ver perfil</a>
+            </div>
+          </article>
+
+          <!-- Perro 2: Pequeño -->
+          <article class="mascota__card" data-tamano-card="Pequeño">
+            <div class="mascota__image-container">
+              <img src="img/pug (1).png" alt="Max" class="mascota__img">
+            </div>
+            <div class="mascota__info">
+              <h3 class="mascota__name">Max</h3>
+              <p class="mascota__desc">Un pequeño torbellino de amor y alegría.</p>
+              <a href="#" class="mascota__link"
+                 data-nombre="Max"
+                 data-edad="10 meses"
+                 data-raza="Pug"
+                 data-tamano="Pequeño"
+                 data-caracter="Juguetón, sociable y muy faldero"
+                 data-historia="Max fue entregado voluntariamente por falta de tiempo de sus dueños. Es carismático y ama seguirte a todas partes."
+                 data-imagen="img/pug (1).png">Ver perfil</a>
+            </div>
+          </article>
+
+          <!-- Perro 3: Grande -->
+          <article class="mascota__card" data-tamano-card="Grande">
+            <div class="mascota__image-container">
+              <img src="img/mestizo.png" alt="Rocco" class="mascota__img">
+            </div>
+            <div class="mascota__info">
+              <h3 class="mascota__name">Rocco</h3>
+              <p class="mascota__desc">Un gigante noble, protector y muy obediente.</p>
+              <a href="#" class="mascota__link"
+                 data-nombre="Rocco"
+                 data-edad="3 años"
+                 data-raza="Mestizo grande"
+                 data-tamano="Grande"
+                 data-caracter="Protector, leal y muy tranquilo"
+                 data-historia="Rocco fue rescatado con desnutrición en un terreno baldío. Ahora está completamente sano, es noble y excelente guardián."
+                 data-imagen="img/mestizo.png">Ver perfil</a>
+            </div>
+          </article>
+
+          <!-- Perro 4: Pequeño -->
+          <article class="mascota__card" data-tamano-card="Pequeño">
+            <div class="mascota__image-container">
+              <img src="img/chihuahua.png" alt="Chispa" class="mascota__img">
+            </div>
+            <div class="mascota__info">
+              <h3 class="mascota__name">Chispa</h3>
+              <p class="mascota__desc">Pequeña y alerta, llena de energía protectora.</p>
+              <a href="#" class="mascota__link"
+                 data-nombre="Chispa"
+                 data-edad="2 años"
+                 data-raza="Chihuahua"
+                 data-tamano="Pequeño"
+                 data-caracter="Alerta, valiente y muy apegada a su dueño"
+                 data-historia="Chispa llegó al refugio tras ser encontrada en un parque. Es muy cariñosa una vez que entra en confianza."
+                 data-imagen="img/chihuahua.png">Ver perfil</a>
+            </div>
+          </article>
+
+          <!-- Perro 5: Grande -->
+          <article class="mascota__card" data-tamano-card="Grande">
+            <div class="mascota__image-container">
+              <img src="img/pastor aleman.png" alt="Thor" class="mascota__img">
+            </div>
+            <div class="mascota__info">
+              <h3 class="mascota__name">Thor</h3>
+              <p class="mascota__desc">Inteligente, activo y siempre listo para aprender.</p>
+              <a href="#" class="mascota__link"
+                 data-nombre="Thor"
+                 data-edad="1 año y medio"
+                 data-raza="Pastor Alemán mix"
+                 data-tamano="Grande"
+                 data-caracter="Atento, enérgico y muy fácil de entrenar"
+                 data-historia="Thor fue rescatado de una situación de abandono en un patio. Necesita una familia activa que le dé caminatas largas."
+                 data-imagen="img/pastor aleman.png">Ver perfil</a>
+            </div>
+          </article>
+
+          <!-- Perro 6: Mediano -->
+          <article class="mascota__card" data-tamano-card="Mediano">
+            <div class="mascota__image-container">
+              <img src="img/cocker.png" alt="Mila" class="mascota__img">
+            </div>
+            <div class="mascota__info">
+              <h3 class="mascota__name">Mila</h3>
+              <p class="mascota__desc">Dulce y noble, la compañera ideal para el hogar.</p>
+              <a href="#" class="mascota__link"
+                 data-nombre="Mila"
+                 data-edad="4 años"
+                 data-raza="Cocker Spaniel"
+                 data-tamano="Mediano"
+                 data-caracter="Pacífica, noble y muy paciente"
+                 data-historia="Mila perdió su hogar cuando sus dueños tuvieron que mudarse al extranjero. Es sumamente tranquila y adora las siestas."
+                 data-imagen="img/cocker.png">Ver perfil</a>
+            </div>
+          </article>
+
+          <!-- Perro 7: Grande -->
+          <article class="mascota__card" data-tamano-card="Grande">
+            <div class="mascota__image-container">
+              <img src="img/labrador.png" alt="Bruno" class="mascota__img">
+            </div>
+            <div class="mascota__info">
+              <h3 class="mascota__name">Bruno</h3>
+              <p class="mascota__desc">Un eterno cachorro amante del agua y los juegos.</p>
+              <a href="#" class="mascota__link"
+                 data-nombre="Bruno"
+                 data-edad="2 años"
+                 data-raza="Labrador mix"
+                 data-tamano="Grande"
+                 data-caracter="Entusiasta, bonachón y sumamente amigable"
+                 data-historia="Bruno fue encontrado vagando cerca de una carretera. Tiene una energía inagotable y es perfecto para familias con niños."
+                 data-imagen="img/labrador.png">Ver perfil</a>
+            </div>
+          </article>
+
+          <!-- Perro 8: Pequeño -->
+          <article class="mascota__card" data-tamano-card="Pequeño">
+            <div class="mascota__image-container">
+              <img src="img/terrier.png" alt="Toby" class="mascota__img">
+            </div>
+            <div class="mascota__info">
+              <h3 class="mascota__name">Toby</h3>
+              <p class="mascota__desc">Pequeño explorador de mirada tierna y curiosa.</p>
+              <a href="#" class="mascota__link"
+                 data-nombre="Toby"
+                 data-edad="8 meses"
+                 data-raza="Terrier mix"
+                 data-tamano="Pequeño"
+                 data-caracter="Curioso, intrépido y muy cariñoso"
+                 data-historia="Toby nació en el refugio poco después de que su madre fuera rescatada. Es despierto y aprende muy rápido."
+                 data-imagen="img/terrier.png">Ver perfil</a>
+            </div>
+          </article>
+
+          <!-- Perro 9: Mediano -->
+          <article class="mascota__card" data-tamano-card="Mediano">
+            <div class="mascota__image-container">
+              <img src="img/bodeguero.png" alt="Maya" class="mascota__img">
+            </div>
+            <div class="mascota__info">
+              <h3 class="mascota__name">Maya</h3>
+              <p class="mascota__desc">Ágil y atenta, experta en atrapar pelotas al vuelo.</p>
+              <a href="#" class="mascota__link"
+                 data-nombre="Maya"
+                 data-edad="3 años"
+                 data-raza="Mestiza mediana"
+                 data-tamano="Mediano"
+                 data-caracter="Activa, obediente y muy apegada"
+                 data-historia="Maya fue rescatada de un canal pluvial. Es muy atlética, ideal para salir a correr los fines de semana."
+                 data-imagen="img/bodeguero.png">Ver perfil</a>
+            </div>
+          </article>
+
+          <!-- Perro 10: Grande -->
+          <article class="mascota__card" data-tamano-card="Grande">
+            <div class="mascota__image-container">
+              <img src="img/mestizo-grande.png" alt="Simba" class="mascota__img">
+            </div>
+            <div class="mascota__info">
+              <h3 class="mascota__name">Simba</h3>
+              <p class="mascota__desc">Elegante, equilibrado y con un corazón enorme.</p>
+              <a href="#" class="mascota__link"
+                 data-nombre="Simba"
+                 data-edad="5 años"
+                 data-raza="Mestizo grande"
+                 data-tamano="Grande"
+                 data-caracter="Sereno, leal y excelente compañero de vida"
+                 data-historia="Simba vivió encadenado la mitad de su vida. A pesar de su pasado, mantiene una dulzura y tranquilidad excepcionales."
+                 data-imagen="img/mestizo-grande.png">Ver perfil</a>
+            </div>
+          </article>
+
+          <!-- Perro 11: Pequeño -->
+          <article class="mascota__card" data-tamano-card="Pequeño">
+            <div class="mascota__image-container">
+              <img src="img/maltes mix.png" alt="Copito" class="mascota__img">
+            </div>
+            <div class="mascota__info">
+              <h3 class="mascota__name">Copito</h3>
+              <p class="mascota__desc">Una pequeña y esponjosa nube llena de ternura.</p>
+              <a href="#" class="mascota__link"
+                 data-nombre="Copito"
+                 data-edad="1 año"
+                 data-raza="Maltés mix"
+                 data-tamano="Pequeño"
+                 data-caracter="Mimoso, pacífico y excelente para departamentos"
+                 data-historia="Copito fue rescatado tras ser abandonado cerca de un centro comercial. Adora estar en el regazo de las personas y es sumamente quieto."
+                 data-imagen="img/maltes mix.png">Ver perfil</a>
+            </div>
+          </article>
+
+          <!-- Perro 12: Mediano -->
+          <article class="mascota__card" data-tamano-card="Mediano">
+            <div class="mascota__image-container">
+              <img src="img/mediano-dos.png" alt="Bimba" class="mascota__img">
+            </div>
+            <div class="mascota__info">
+              <h3 class="mascota__name">Bimba</h3>
+              <p class="mascota__desc">Ojos expresivos y una lealtad incondicional.</p>
+              <a href="#" class="mascota__link"
+                 data-nombre="Bimba"
+                 data-edad="2 años y medio"
+                 data-raza="Mestiza mediana"
+                 data-tamano="Mediano"
+                 data-caracter="Sociable, atenta y muy expresiva"
+                 data-historia="Bimba llegó al refugio junto con sus cachorros, quienes ya fueron adoptados. Ahora es su turno de encontrar un hogar definitivo que le brinde mucho amor."
+                 data-imagen="img/mediano-dos.png">Ver perfil</a>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- MODAL PARA PERFILES -->
+  <div id="modal-perfil" class="modal">
+    <div class="modal__content">
+      <span class="modal__close">&times;</span>
+      <div class="modal__body">
+        <div class="modal__image-container">
+          <img src="" alt="" class="modal__img">
+        </div>
+        <div class="modal__info">
+          <h2 class="modal__name"></h2>
+          <span class="modal__badge">En adopción</span>
+          <table class="modal__table">
+            <tr><td><strong>Edad:</strong></td><td class="td-edad"></td></tr>
+            <tr><td><strong>Raza:</strong></td><td class="td-raza"></td></tr>
+            <tr><td><strong>Tamaño:</strong></td><td class="td-tamano"></td></tr>
+            <tr><td><strong>Carácter:</strong></td><td class="td-caracter"></td></tr>
+          </table>
+          <p class="modal__story"></p>
+          <button class="btn btn--primary modal__btn">Iniciar proceso de adopción</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER CENTRADO NUEVO -->
+  <footer class="footer">
+    <div class="footer__top">
+      <img src="/Refugio Amigo/img/1785649408981.png" alt="Mascotas de Refugio Amigo" class="footer__banner-img">
+      <p class="footer__text footer__text--center">Dándoles una segunda oportunidad a quienes más lo necesitan. Amor, respeto y cuidado animal.</p>
+    </div>
+    <div class="footer__bottom-grid">
+      <div class="footer__column">
+        <h4 class="footer__title">Navegación</h4>
+        <ul class="footer__links">
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="perros.html">Mascotas</a></li>
+          <li><a href="">Requisitos</a></li>
+          <li><a href="">Sobre el Refugio</a></li>
+        </ul>
+      </div>
+      <div class="footer__column">
+        <h4 class="footer__title">Contacto</h4>
+        
+        <!-- Ubicación -->
+        <p class="footer__contact-item">
+          <i class="fa-solid fa-location-dot footer__contact-icon"></i>
+          <span>Guadalajara, Jalisco, México</span>
+        </p>
+
+        <!-- Correo -->
+        <p class="footer__contact-item">
+          <i class="fa-solid fa-envelope footer__contact-icon"></i>
+          <a href="mailto:contacto@refugioamigo.org" class="footer__email-link">contacto@refugioamigo.org</a>
+        </p>
+        
+        <!-- Redes Sociales -->
+        <div class="footer__socials">
+          <a href="#" class="footer__icon" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="#" class="footer__icon" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#" class="footer__icon" aria-label="X"><i class="fa-brands fa-x-twitter"></i></a>
+        </div>
+      </div>
+    </div>
+    <div class="footer__copyright">
+      <p>&copy; 2026 Refugio Amigo. Todos los derechos reservados.</p>
+    </div>
+  </footer>
+
+  <!-- Script Unificado (Filtros + Apertura de Modal) -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // ELEMENTOS DEL MODAL
+      const modal = document.getElementById('modal-perfil');
+      const btnCerrar = document.querySelector('.modal__close');
+      const enlacesVerPerfil = document.querySelectorAll('.mascota__link');
+      const btnAdoptarModal = document.querySelector('.modal__btn');
+
+      const modalImg = document.querySelector('.modal__img');
+      const modalName = document.querySelector('.modal__name');
+      const tdEdad = document.querySelector('.td-edad');
+      const tdRaza = document.querySelector('.td-raza');
+      const tdTamano = document.querySelector('.td-tamano');
+      const tdCaracter = document.querySelector('.td-caracter');
+      const modalStory = document.querySelector('.modal__story');
+
+      // Guardará el nombre de la mascota seleccionada
+      let mascotaSeleccionada = '';
+
+      // EVENTO CLIC EN TARJETAS
+      enlacesVerPerfil.forEach(enlace => {
+        enlace.addEventListener('click', (e) => {
+          e.preventDefault();
+          
+          mascotaSeleccionada = enlace.getAttribute('data-nombre');
+          const edad = enlace.getAttribute('data-edad');
+          const raza = enlace.getAttribute('data-raza');
+          const tamano = enlace.getAttribute('data-tamano');
+          const caracter = enlace.getAttribute('data-caracter');
+          const historia = enlace.getAttribute('data-historia');
+          const imagen = enlace.getAttribute('data-imagen');
+
+          if (modalImg) { modalImg.src = imagen; modalImg.alt = mascotaSeleccionada; }
+          if (modalName) modalName.textContent = mascotaSeleccionada;
+          if (tdEdad) tdEdad.textContent = edad;
+          if (tdRaza) tdRaza.textContent = raza;
+          if (tdTamano) tdTamano.textContent = tamano;
+          if (tdCaracter) tdCaracter.textContent = caracter;
+          if (modalStory) modalStory.textContent = historia;
+
+          if (modal) modal.style.display = 'flex';
+        });
+      });
+
+      // REDIRECCIÓN AL FORMULARIO DE ADOPCIÓN
+      if (btnAdoptarModal) {
+        btnAdoptarModal.addEventListener('click', () => {
+          window.location.href = `requisitos.html?mascota=${encodeURIComponent(mascotaSeleccionada)}`;
+        });
+      }
+
+      // CERRAR MODAL
+      if (btnCerrar) {
+        btnCerrar.addEventListener('click', () => { modal.style.display = 'none'; });
+      }
+
+      window.addEventListener('click', (e) => {
+        if (e.target === modal) modal.style.display = 'none';
+      });
+
+      // LÓGICA DE FILTROS
+      const filtros = document.querySelectorAll('.btn-filtro');
+      const tarjetas = document.querySelectorAll('.mascota__card');
+
+      filtros.forEach(btn => {
+        btn.addEventListener('click', () => {
+          filtros.forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          
+          const filtro = btn.getAttribute('data-filter');
+          
+          tarjetas.forEach(card => {
+            const tamanoCard = card.getAttribute('data-tamano-card');
+            if (filtro === 'todos' || tamanoCard === filtro) {
+              card.style.display = 'block';
+            } else {
+              card.style.display = 'none';
+            }
+          });
+        });
+      });
+    });
+  </script>
+
+  <!-- Marca de agua / Firma de Portafolio -->
+  <div class="watermark-portfolio">
+    <span>Desarrollado por <strong>Luis Dominguez</strong> | Portafolio 2026</span>
+  </div>
+</body>
+</html>

@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="shortcut icon" href="img/Favicon.png" type="image/x-icon">
+  <link rel="stylesheet" href="styles.css">
+  <title>Donaciones - Refugio Amigo</title>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <nav class="nav">
+      <a href="index.html" class="nav__logo">
+        <img src="img/Logo-header (1).png" alt="Refugio Amigo" style="width: 100px;">
+      </a>
+
+      <ul class="nav__list">
+        <li class="nav__item"><a class="nav__link" href="index.html">INICIO</a></li>
+        
+        <li class="nav__item nav__item--dropdown">
+          <a class="nav__link" href="#">MASCOTAS ▼</a>
+          <ul class="nav__dropdown">
+            <li><a href="perros.html">Perros</a></li>
+            <li><a href="gatos.html">Gatos</a></li>
+            <li><a href="otros.html">Otros animales</a></li>
+          </ul>
+        </li>
+
+        <li class="nav__item"><a class="nav__link" href="requisitos.html">REQUISITOS</a></li>
+        <li class="nav__item"><a class="nav__link" href="nosotros.html">SOBRE EL REFUGIO</a></li>
+        
+        <li class="nav__item nav__item--dropdown">
+          <a class="nav__link" href="#">REPORTAR ▼</a>
+          <ul class="nav__dropdown">
+            <li><a href="reportar-perdida.html">Mascota Perdida</a></li>
+            <li><a href="reportar-encontrado.html">Animal Encontrado</a></li>
+            <li><a href="reportar-maltrato.html">Caso de Maltrato</a></li>
+          </ul>
+        </li>
+      </ul>
+
+      <button class="nav__btn" onclick="window.location.href='donar.html'">DONAR</button>
+    </nav>
+  </header>
+
+  <main class="main-content">
+
+    <!-- Encabezado -->
+    <section class="categoria-header">
+      <div class="contenedor">
+        <h1 class="section__title" style="margin-top: 40px; margin-bottom: 10px;">Tu Apoyo Salva Vidas ❤️</h1>
+        <p style="text-align: center; color: #555555; max-width: 650px; margin: 0 auto 40px auto;">
+          Cada aportación se destina directamente al rescate, alimentación, vacunas, esterilizaciones y cuidados médicos de los animales en el refugio.
+        </p>
+      </div>
+    </section>
+
+    <!-- Opciones de Donación Económica y En Especie -->
+    <section style="padding: 10px 0 60px 0;">
+      <div class="contenedor">
+        <div class="nosotros__grid" style="align-items: flex-start; gap: 40px;">
+          
+          <!-- Bloque Donación Económica -->
+          <div class="form-card" style="flex: 1; width: 100%;">
+            <h2 class="form-title" style="text-align: left; font-size: 22px;">💳 Donación Económica</h2>
+            <p class="form-subtitle" style="text-align: left; margin-bottom: 25px;">Elige el método que te resulte más cómodo:</p>
+
+            <!-- Datos Transferencia SPEI -->
+            <div style="background-color: #f7f9f6; padding: 20px; border-radius: 10px; border: 1px solid #e0e0e0; margin-bottom: 25px;">
+              <h3 style="font-size: 16px; color: #1a1a1a; margin-bottom: 10px; font-weight: 700;">Transferencia Bancaria (SPEI)</h3>
+              <p style="font-size: 14px; color: #555; margin-bottom: 6px;"><strong>Banco:</strong> BBVA México</p>
+              <p style="font-size: 14px; color: #555; margin-bottom: 6px;"><strong>Titular:</strong> Refugio Amigo A.C.</p>
+              <p style="font-size: 14px; color: #555; margin-bottom: 6px;"><strong>CLABE:</strong> 012 320 00123456789 0</p>
+              <p style="font-size: 14px; color: #555;"><strong>Cuenta:</strong> 0123456789</p>
+            </div>
+
+            <!-- Botones Montos Rápido / Paypal -->
+            <h3 style="font-size: 16px; color: #1a1a1a; margin-bottom: 12px; font-weight: 700;">Donar con Tarjeta o PayPal</h3>
+            <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 20px;">
+              <button class="btn-filtro" style="flex: 1; padding: 12px; font-size: 16px;">$100 MXN</button>
+              <button class="btn-filtro active" style="flex: 1; padding: 12px; font-size: 16px;">$250 MXN</button>
+              <button class="btn-filtro" style="flex: 1; padding: 12px; font-size: 16px;">$500 MXN</button>
+            </div>
+
+            <button class="btn btn--primary btn-submit" onclick="alert('Redirigiendo a la pasarela de pago segura...');">Donar con PayPal / Tarjeta</button>
+          </div>
+
+          <!-- Bloque Donación en Especie -->
+          <div class="form-card" style="flex: 1; width: 100%; background-color: #ffffff;">
+            <h2 class="form-title" style="text-align: left; font-size: 22px;">📦 Donaciones en Especie</h2>
+            <p class="form-subtitle" style="text-align: left; margin-bottom: 20px;">Artículos e insumos de primera necesidad que recibimos con gusto:</p>
+
+            <ul style="list-style: none; padding: 0; line-height: 2;">
+              <li style="font-size: 15px; color: #444;">🥣 <strong>Alimento:</strong> Croquetas para perro/gato (cachorro y adulto), alimento húmedo en lata.</li>
+              <li style="font-size: 15px; color: #444;">🧼 <strong>Limpieza:</strong> Cloro, detergente, limpiador multiusos, escobas, bolsas de basura.</li>
+              <li style="font-size: 15px; color: #444;">💊 <strong>Médico:</strong> Gasas, jeringas, antisépticos, desparasitantes y pipetas antipulgas.</li>
+              <li style="font-size: 15px; color: #444;">🧶 <strong>Accesorios:</strong> Cobijas, toallas, camas, correas, collares, platitos y juguetes.</li>
+            </ul>
+
+            <hr style="border: 0; border-top: 1px solid #eeeeee; margin: 25px 0;">
+
+            <h3 style="font-size: 16px; color: #1a1a1a; margin-bottom: 8px; font-weight: 700;">📍 Centro de Acopio</h3>
+            <p style="font-size: 14px; color: #555; line-height: 1.5;">
+              Puedes entregar tus donaciones de Lunes a Sábado de 10:00 am a 6:00 pm en nuestra sede principal en Guadalajara, Jalisco.
+            </p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer__top">
+      <img src="img/footer.png" alt="Mascotas de Refugio Amigo" class="footer__banner-img">
+      <p class="footer__text footer__text--center">Dándoles una segunda oportunidad a quienes más lo necesitan. Amor, respeto y cuidado animal.</p>
+    </div>
+    <div class="footer__bottom-grid">
+      <div class="footer__column">
+        <h4 class="footer__title">Navegación</h4>
+        <ul class="footer__links">
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="perros.html">Perros</a></li>
+          <li><a href="gatos.html">Gatos</a></li>
+          <li><a href="otros.html">Otros Animales</a></li>
+          <li><a href="requisitos.html">Requisitos</a></li>
+          <li><a href="nosotros.html">Sobre el Refugio</a></li>
+        </ul>
+      </div>
+      <div class="footer__column">
+        <h4 class="footer__title">Contacto</h4>
+        
+        <!-- Ubicación -->
+        <p class="footer__contact-item">
+          <i class="fa-solid fa-location-dot footer__contact-icon"></i>
+          <span>Guadalajara, Jalisco, México</span>
+        </p>
+
+        <!-- Correo -->
+        <p class="footer__contact-item">
+          <i class="fa-solid fa-envelope footer__contact-icon"></i>
+          <a href="mailto:contacto@refugioamigo.org" class="footer__email-link">contacto@refugioamigo.org</a>
+        </p>
+        
+        <!-- Redes Sociales -->
+        <div class="footer__socials">
+          <a href="#" class="footer__icon" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="#" class="footer__icon" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#" class="footer__icon" aria-label="X"><i class="fa-brands fa-x-twitter"></i></a>
+        </div>
+      </div>
+    </div>
+    <div class="footer__copyright">
+      <p>&copy; 2026 Refugio Amigo. Todos los derechos reservados.</p>
+    </div>
+  </footer>
+
+  <!-- Marca de agua / Firma de Portafolio -->
+  <div class="watermark-portfolio">
+    <span>Desarrollado por <strong>Luis Dominguez</strong> | Portafolio 2026</span>
+  </div>
+
+</body>
+</html>
